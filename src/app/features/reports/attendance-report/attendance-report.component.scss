@@ -1,0 +1,82 @@
+.attendance-report-container {
+  padding: var(--spacing-md);
+  height: 100%;
+  
+  .header {
+    margin-bottom: var(--spacing-lg);
+    
+    h2 {
+      margin: 0;
+      color: var(--text-primary);
+      font-size: var(--font-size-xl);
+    }
+  }
+  
+  .filters {
+    display: grid;
+    grid-template-columns: auto auto auto 1fr auto;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    align-items: end;
+    
+    .user-filter,
+    .date-filter,
+    .apply-filter,
+    .export-filter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+      
+      label {
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-secondary);
+      }
+      
+      ta-date,
+      ta-dropdown {
+        width: 200px;
+      }
+      
+      .ta-button {
+        height: 40px;
+      }
+    }
+    
+    .export-filter {
+      justify-self: end;
+    }
+  }
+  
+  .report-content {
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-sm);
+      
+      .loading-indicator {
+        flex: 1;
+        text-align: center;
+        padding: var(--spacing-md);
+        color: var(--text-secondary);
+        font-style: italic;
+      }
+      
+      .grid-actions {
+        .ta-button {
+          min-height: 40px;
+        }
+      }
+    }
+    
+    ta-grid {
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+    }
+  }
+}

@@ -1,0 +1,144 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h2 class="dashboard-title">Dashboard</h2>
+    <p>Welcome back! Here's what's happening with your tasks today.</p>
+  </div>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <h3 class="stat-value">{{ (myTasks$ | async)?.length || 0 }}</h3>
+      <p class="stat-label">Total Assigned Tasks</p>
+    </div>
+    <div class="stat-card">
+      <h3 class="stat-value">{{ completedTasksCount$ | async }}</h3>
+      <p class="stat-label">Completed Tasks</p>
+    </div>
+    <div class="stat-card">
+      <h3 class="stat-value">{{ inProgressTasksCount$ | async }}</h3>
+      <p class="stat-label">In Progress</p>
+    </div>
+    <div class="stat-card">
+      <h3 class="stat-value">{{ overdueTasksCount$ | async }}</h3>
+      <p class="stat-label">Overdue Tasks</p>
+    </div>
+  </div>
+
+  <div class="grid-wrapper">
+    <ta-grid
+      [columns]="columns"
+      [items]="myTasks$ | async"
+      (detail)="onDetail($event)"
+      (pageChange)="onPageChange($event)">
+    </ta-grid>
+  </div>
+
+  <div class="dashboard-actions">
+    <button class="btn btn-primary" (click)="refreshTasks()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+      </svg>
+      Refresh Data
+    </button>
+  </div>
+
+  <ta-modal
+    [open]="showDetailModal"
+    (openChange)="showDetailModal = $event"
+    title="Task Details"
+    [showFooter]="true"
+    [showSave]="false"
+    [closeOnConfirm]="false"
+    [backdropClosable]="false"
+    width="900px">
+    <div class="task-detail-container">
+      <div class="task-detail-header">
+        <div class="task-title">
+          <h3>{{ selectedTask?.title || 'Task Details' }}</h3>
+          <span class="task-status-badge" [class]="'status-' + (selectedTask?.statusName?.toLowerCase() || 'unknown')">
+            {{ selectedTask?.statusName || 'Unknown' }}
+          </span>
+        </div>
+        <div class="task-priority-badge" [class]="'priority-' + (selectedTask?.priorityName?.toLowerCase() || 'normal')">
+          {{ selectedTask?.priorityName || 'Normal' }}
+        </div>
+      </div>
+
+      <div class="task-detail-content">
+        <div class="task-detail-main">
+          <div class="detail-section">
+            <h4 class="section-title">Task Information</h4>
+            <div class="detail-row">
+              <div class="detail-field">
+                <label class="field-label">Title</label>
+                <div class="field-value">{{ selectedTask?.title || 'N/A' }}</div>
+              </div>
+            </div>
+            
+            <div class="detail-row">
+              <div class="detail-field">
+                <label class="field-label">Description</label>
+                <div class="field-value description-field">{{ selectedTask?.description || 'No description provided' }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h4 class="section-title">Project Information</h4>
+            <div class="detail-grid">
+              <div class="detail-field">
+                <label class="field-label">Project</label>
+                <div class="field-value">{{ selectedTask?.projectName || 'N/A' }}</div>
+              </div>
+              <div class="detail-field">
+                <label class="field-label">Story</label>
+                <div class="field-value">{{ selectedTask?.storyTitle || 'N/A' }}</div>
+              </div>
+              <div class="detail-field">
+                <label class="field-label">Phase</label>
+                <div class="field-value">{{ selectedTask?.phaseName || 'N/A' }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-detail-sidebar">
+          <div class="detail-section">
+            <h4 class="section-title">Task Status</h4>
+            <div class="status-field">
+              <label class="field-label">Current Status</label>
+              <div class="status-control">
+                <ta-dropdown
+                  [items]="(statusItems$ | async) || []"
+                  [selectedValue]="detailForm.get('statusId')?.value"
+                  (select)="onStatusSelect($event)">
+                </ta-dropdown>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h4 class="section-title">Task Details</h4>
+            <div class="detail-grid">
+              <div class="detail-field">
+                <label class="field-label">Priority</label>
+                <div class="field-value">{{ selectedTask?.priorityName || 'N/A' }}</div>
+              </div>
+              <div class="detail-field">
+                <label class="field-label">Due Date</label>
+                <div class="field-value">{{ selectedTask && selectedTask.dueDate ? (selectedTask.dueDate | date:'mediumDate') : 'N/A' }}</div>
+              </div>
+              <div class="detail-field">
+                <label class="field-label">Created On</label>
+                <div class="field-value">{{ selectedTask && selectedTask.createdOn ? (selectedTask.createdOn | date:'mediumDate') : 'N/A' }}</div>
+              </div>
+              <div class="detail-field">
+                <label class="field-label">Assigned To</label>
+                <div class="field-value">{{ selectedTask?.assignedToUserName || 'N/A' }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ta-modal>
+</div>

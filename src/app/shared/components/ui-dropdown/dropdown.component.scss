@@ -1,0 +1,100 @@
+.ta-dropdown {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.dropdown-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-primary);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  background: var(--surface-paper);
+  border: 1px solid var(--neutral-300);
+  cursor: pointer;
+  width: 100%;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-xs);
+}
+
+.toggle:hover:not(:disabled) {
+  border-color: var(--primary-300);
+  box-shadow: var(--shadow-sm);
+}
+
+.toggle:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+}
+
+.toggle:disabled {
+  background: var(--neutral-100);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.value-text {
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  font-family: var(--font-family-primary);
+
+  &.placeholder {
+    color: var(--text-hint);
+    font-style: italic;
+  }
+}
+
+.toggle:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.list {
+  position: absolute;
+  left: 0;
+  top: calc(100% + var(--spacing-xs));
+  min-width: 160px;
+  background: var(--surface-card);
+  border: 1px solid var(--neutral-200);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-xs) 0;
+  z-index: var(--z-dropdown);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.item {
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+.item:hover {
+  background: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.item.selected {
+  background: var(--primary-100);
+  color: var(--primary-800);
+  font-weight: var(--font-weight-medium);
+}
+
+

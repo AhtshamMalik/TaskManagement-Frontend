@@ -1,0 +1,13 @@
+<div class="ta-dropdown" [class.open]="open">
+  <label class="dropdown-label" *ngIf="label">{{ label }}</label>
+  <button class="toggle" (click)="toggle()" [attr.aria-expanded]="open" [disabled]="disabled" type="button">
+    <span class="value-text" [class.placeholder]="!selectedValue">{{ displayLabel }}</span>
+    <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+  </button>
+
+  <ul class="list" *ngIf="open">
+    <li class="item" *ngFor="let it of items" (click)="choose(it)">
+      {{ it.label }}
+    </li>
+  </ul>
+</div>

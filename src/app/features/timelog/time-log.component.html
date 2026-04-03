@@ -1,0 +1,33 @@
+<div class="time-log-container">
+  <div class="header">
+    <h2>Time Log</h2>
+    <ta-button 
+      variant="primary" 
+      label="Add Log"
+      (onClick)="openAddLogPopup()">
+    </ta-button>
+  </div>
+
+  <div class="content">
+    <ta-grid 
+      [items]="timeLogSummary"
+      [columns]="gridColumns"
+      (detail)="onViewDetail($event)"
+      [pageSize]="100">
+    </ta-grid>
+  </div>
+
+  <!-- Time Log Popup -->
+  <ta-modal 
+    [open]="isPopupVisible" 
+    [title]="isDetailView ? 'View Time Log Details' : 'Add Time Log Entry'" 
+    [showFooter]="false"
+    (openChange)="closePopup()">
+    <app-time-log-popup
+      [isDetailView]="isDetailView"
+      [selectedDate]="selectedDate"
+      (onClose)="closePopup()"
+      (onSave)="onSaveTimeLog($event)">
+    </app-time-log-popup>
+  </ta-modal>
+</div>

@@ -1,0 +1,62 @@
+<div class="time-log-popup">
+  <div class="datetime-section">
+    <label>Date:</label>
+    <ta-date 
+      [(ngModel)]="currentDate" 
+      [disabled]="true">
+    </ta-date>
+  </div>
+
+  <div class="grid-section">
+    <div class="grid-header">
+      <h3>Time Entries</h3>
+      <ta-button 
+        variant="secondary" 
+        (onClick)="addRow()"
+        class="add-row-btn" label="+ New">
+      </ta-button>
+    </div>
+    
+    <div class="entries-table">
+      <div class="table-header">
+        <div class="col-project">Project</div>
+        <div class="col-task">Task</div>
+        <div class="col-start">Start Time</div>
+        <div class="col-end">End Time</div>
+        <div class="col-actions">Actions</div>
+      </div>
+      
+      <div class="table-row" *ngFor="let detail of timeLogDetails; let i = index">
+        <div class="col-project">
+          <select [(ngModel)]="detail.projectId" (ngModelChange)="updateFilteredTasks(i, $event)" class="project-select">
+            <option value="">Select Project</option>
+            <option *ngFor="let project of projects" [value]="project.projectId">{{project.name}}</option>
+          </select>
+        </div>
+        <div class="col-task">
+          <select [(ngModel)]="detail.taskId" class="task-select" [disabled]="!detail.projectId">
+            <option value="">Select Task</option>
+            <option *ngFor="let task of filteredTasks" [value]="task.taskItemId">{{task.title}}</option>
+          </select>
+        </div>
+        <div class="col-start">
+          <input type="time" [(ngModel)]="detail.startTime" class="time-input">
+        </div>
+        <div class="col-end">
+          <input type="time" [(ngModel)]="detail.endTime" class="time-input">
+        </div>
+        <div class="col-actions">
+          <ta-button variant="secondary" (onClick)="removeRow(i)" label="Remove"></ta-button>
+        </div>
+      </div>
+      
+      <div class="empty-state" *ngIf="timeLogDetails.length === 0">
+        <p>No time entries added yet. Click "New" to add an entry.</p>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <ta-button variant="secondary" (onClick)="close()" label="Cancel"></ta-button>
+    <ta-button variant="primary" (onClick)="save()" label="Save"></ta-button>
+  </div>
+</div>

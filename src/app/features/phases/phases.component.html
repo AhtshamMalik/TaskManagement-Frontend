@@ -1,0 +1,80 @@
+<section class="phases">
+  <div class="phases-header">
+    <h2>Phases</h2>
+    <ta-button label="Add New Phase" (click)="openCreateModal()" [disabled]="(loading$ | async) ?? false"></ta-button>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error$ | async as error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="loading$ | async" class="loading">
+    Loading phases...
+  </div>
+
+  <!-- Phases Grid -->
+  <div class="phases-content" *ngIf="!(loading$ | async)">
+    <ta-grid
+      [columns]="columns"
+      [items]="phases$ | async"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+      (pageChange)="onPageChange($event)">
+    </ta-grid>
+  </div>
+
+  <!-- Create/Edit Phase Modal -->
+  <ta-modal
+    [open]="showCreateModal"
+    (openChange)="showCreateModal = $event"
+    [title]="editMode ? 'Edit Phase' : 'Create New Phase'"
+    (confirm)="onSubmit()"
+    [closeOnConfirm]="false">
+    <form [formGroup]="phaseForm" (ngSubmit)="onSubmit()" class="phase-form">
+      <!-- Project Selection -->
+      <div class="form-group">
+        <ta-dropdown
+          label="Project"
+          [items]="(projectItems$ | async) || []"
+          [selectedValue]="phaseForm.get('projectId')?.value"
+          (select)="onProjectSelect($event)"
+          placeholder="Select a project">
+        </ta-dropdown>
+      </div>
+
+      <!-- Phase Name -->
+      <div class="form-group">
+        <ta-input
+          label="Phase Name"
+          formControlName="name"
+          placeholder="Enter phase name"
+          name="name">
+        </ta-input>
+      </div>
+
+      <!-- Start Date -->
+      <div class="form-group">
+        <ta-date
+          label="Start Date"
+          formControlName="startDate"
+          placeholder="Select start date"
+          name="startDate">
+        </ta-date>
+      </div>
+
+      <!-- End Date -->
+      <div class="form-group">
+        <ta-date
+          label="End Date"
+          formControlName="endDate"
+          placeholder="Select end date"
+          name="endDate">
+        </ta-date>
+      </div>
+
+      <!-- Form Actions handled by modal footer -->
+  </form>
+  </ta-modal>
+</section>

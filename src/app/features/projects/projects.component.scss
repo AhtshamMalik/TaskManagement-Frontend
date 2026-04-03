@@ -1,0 +1,28 @@
+.projects { padding: 12px; }
+
+.projects-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.projects-grid { background: #fff; border: 1px solid rgba(0,0,0,0.04); border-radius:8px; padding:8px; }
+.project-form { display:flex; flex-direction:column; gap:12px; }
+.project-form label { display:flex; flex-direction:column; gap:6px; }
+.project-form input, .project-form textarea { padding:8px; border-radius:6px; border:1px solid #ddd; }
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}
+
+.error {
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  color: #c33;
+}
+
+.error p {
+  margin: 0 0 12px 0;
+}
+

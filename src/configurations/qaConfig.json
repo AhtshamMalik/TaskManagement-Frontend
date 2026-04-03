@@ -1,0 +1,14 @@
+{
+  "production": false,
+  "apiBaseUrl": "https://your-qa-api-url.com/api",
+  "logging": true,
+  "debug": true,
+  "mockData": false,
+  "appVersion": "1.0.0-qa",
+  "appName": "Task Management System - QA",
+  "features": {
+    "enableDebugPanel": true,
+    "enableMockServices": false,
+    "enableDetailedLogging": true
+  }
+}

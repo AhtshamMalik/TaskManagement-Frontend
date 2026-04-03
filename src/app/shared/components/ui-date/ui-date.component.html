@@ -1,0 +1,18 @@
+<div class="ta-date">
+  <label *ngIf="label" [for]="name" class="date-label">{{ label }}</label>
+  <ng-container *ngIf="!disabled; else readonlyDate">
+    <input
+      [id]="name"
+      [name]="name"
+      [attr.type]="type"
+      [value]="value"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      (input)="onInputChange($event)"
+      class="date-input"
+    />
+  </ng-container>
+  <ng-template #readonlyDate>
+    <span class="date-readonly">{{ formattedValue }}</span>
+  </ng-template>
+</div>

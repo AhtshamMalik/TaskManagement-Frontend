@@ -1,0 +1,16 @@
+<div class="ta-modal-backdrop" *ngIf="open" (click)="onBackdropClick()">
+  <div class="ta-modal" (click)="$event.stopPropagation()" [style.width]="width">
+    <header class="ta-modal-header">
+      <h3>{{ title }}</h3>
+    </header>
+
+    <section class="ta-modal-body">
+      <ng-content></ng-content>
+    </section>
+
+    <footer class="ta-modal-footer" *ngIf="showFooter">
+      <button class="btn btn-secondary" (click)="close()">Cancel</button>
+      <button class="btn btn-primary" *ngIf="showSave" (click)="onConfirm()">Save</button>
+    </footer>
+  </div>
+</div>

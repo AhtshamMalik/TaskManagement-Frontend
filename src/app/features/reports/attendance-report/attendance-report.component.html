@@ -1,0 +1,71 @@
+<div class="attendance-report-container">
+  <div class="header">
+    <h2>Attendance Report</h2>
+  </div>
+
+  <div class="filters">
+    <div class="user-filter">
+      <label for="user-select">User:</label>
+      <ta-dropdown 
+        id="user-select"
+        [items]="usersList"
+        [selectedValue]="selectedUserId"
+        (select)="selectedUserId = $event"
+        [placeholder]="'Select User'">
+      </ta-dropdown>
+    </div>
+    
+    <div class="date-filter">
+      <label for="from-date">From Date:</label>
+      <ta-date 
+        id="from-date"
+        [(ngModel)]="fromDate">
+      </ta-date>
+    </div>
+    
+    <div class="date-filter">
+      <label for="to-date">To Date:</label>
+      <ta-date 
+        id="to-date"
+        [(ngModel)]="toDate">
+      </ta-date>
+    </div>
+    
+    <div class="apply-filter">
+      <ta-button 
+        variant="primary" 
+        (onClick)="loadReportData()"
+        label="Apply">
+      </ta-button>
+    </div>
+    
+    <div class="export-filter">
+      <ta-button 
+        variant="primary" 
+        (onClick)="exportToExcel()"
+        label="Export to Excel">
+      </ta-button>
+    </div>
+  </div>
+
+  <div class="report-content">
+    <div class="grid-header">
+      <div class="loading-indicator" *ngIf="isLoading">
+        Loading attendance data...
+      </div>
+      <div class="grid-actions">
+        <ta-button 
+          variant="primary" 
+          (onClick)="exportToExcel()"
+          label="Export to Excel">
+        </ta-button>
+      </div>
+    </div>
+    
+    <ta-grid 
+      *ngIf="!isLoading"
+      [items]="reportData"
+      [columns]="gridColumns">
+    </ta-grid>
+  </div>
+</div>

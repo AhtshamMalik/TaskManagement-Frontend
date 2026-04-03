@@ -1,0 +1,188 @@
+.time-log-popup {
+  padding: var(--spacing-md);
+  min-width: 500px;
+  max-width: 95vw;
+  width: auto;
+  overflow-x: auto;
+
+  .datetime-section {
+    margin-bottom: var(--spacing-lg);
+
+    label {
+      display: block;
+      margin-bottom: var(--spacing-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-secondary);
+    }
+
+    app-ui-date {
+      width: 100%;
+    }
+  }
+
+  .grid-section {
+    margin-bottom: var(--spacing-lg);
+
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-sm);
+
+      h3 {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+      }
+
+      .add-row-btn {
+        min-width: auto;
+        padding: var(--spacing-xs) var(--spacing-sm);
+      }
+    }
+  }
+
+  .entries-table {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    overflow-x: auto;
+    overflow-y: hidden;
+    
+    .table-header {
+      display: flex;
+      background-color: var(--primary-100);
+      border-bottom: 1px solid var(--border-color);
+      
+      > div {
+        padding: var(--spacing-sm);
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-primary);
+        flex: 1;
+        text-align: center;
+        min-width: 0; /* Allow flex items to shrink */
+        min-width: 100px; /* Ensure minimum readable width */
+      }
+      
+      .col-project { flex: 2; }
+      .col-task { flex: 2; }
+      .col-start { flex: 1.5; }
+      .col-end { flex: 1.5; }
+      .col-actions { flex: 1.5; }
+    }
+    
+    .table-row {
+      display: flex;
+      border-bottom: 1px solid var(--border-color-light);
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      > div {
+        padding: var(--spacing-sm);
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0; /* Allow flex items to shrink */
+        min-width: 100px; /* Ensure minimum readable width */
+      }
+      
+      .col-project { flex: 2; }
+      .col-task { flex: 2; }
+      .col-start { flex: 1.5; }
+      .col-end { flex: 1.5; }
+      .col-actions { flex: 1.5; }
+      
+      select, input[type="time"] {
+        width: 100%;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-sm);
+        font-size: var(--font-size-sm);
+        
+        &:focus {
+          outline: none;
+          border-color: var(--primary-500);
+          box-shadow: 0 0 0 2px rgba(var(--primary-500-rgb), 0.2);
+        }
+        
+        &:disabled {
+          background-color: var(--background-disabled);
+          cursor: not-allowed;
+        }
+      }
+    }
+    
+    /* Enhanced responsive behavior for different screen sizes */
+    @media (max-width: 1024px) {
+      .table-header, .table-row {
+        > div {
+          min-width: 120px; /* Minimum readable width for columns */
+          
+          .col-project, .col-task {
+            flex: 2; /* Give more space to project/task columns */
+          }
+        }
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .table-header, .table-row {
+        display: flex;
+        flex-wrap: wrap;
+        
+        > div {
+          flex: 1 1 calc(50% - 4px); /* Two columns on small screens */
+          margin: 2px;
+          
+          &:nth-child(odd) {
+            margin-right: 2px;
+          }
+          
+          &:nth-child(even) {
+            margin-left: 2px;
+          }
+          
+          &:nth-last-child(-n+2) { /* Last two items (end time and actions) */
+            flex: 1 1 100%;
+            justify-content: flex-end;
+          }
+        }
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .table-header, .table-row {
+        > div {
+          flex: 1 1 100%; /* Single column on very small screens */
+          margin: 2px 0;
+          justify-content: flex-start;
+          
+          label {
+            display: block;
+            margin-bottom: 4px;
+          }
+        }
+      }
+    }
+    
+    .empty-state {
+      padding: var(--spacing-xl);
+      text-align: center;
+      color: var(--text-secondary);
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: flex-end;
+    padding-top: var(--spacing-md);
+    flex-wrap: wrap;
+    
+    ta-button {
+      margin: 2px;
+    }
+  }
+}

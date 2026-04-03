@@ -1,0 +1,54 @@
+<section class="projects">
+  <div class="projects-header">
+    <h2>Projects</h2>
+    <div class="actions">
+      <ta-button label="Add New Project" (click)="openAdd()" [disabled]="(loading$ | async) ?? false"></ta-button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="(loading$ | async)">Loading projects...</div>
+
+  <div class="error" *ngIf="(error$ | async) as error">
+    <p>{{ error }}</p>
+    <ta-button label="Retry" variant="secondary" (click)="reload()"></ta-button>
+  </div>
+
+  <div class="projects-grid" *ngIf="!(loading$ | async)">
+    <ta-grid 
+      [columns]="columns" 
+      [items]="(projectsWithDebug$ | async)" 
+      (rowClick)="onRow($event)" 
+      (edit)="onEdit($event)" 
+      (delete)="onDelete($event)"
+      (pageChange)="onPageChange($event)">
+    </ta-grid>
+  </div>
+
+  <ta-modal [(open)]="showModal" title="Add New Project" (confirm)="onSave()">
+    <form [formGroup]="newProjectForm" class="project-form">
+      <label>
+        Name
+        <input formControlName="name" />
+      </label>
+
+      <label>
+        Description
+        <textarea formControlName="description"></textarea>
+      </label>
+    </form>
+  </ta-modal>
+
+  <ta-modal [(open)]="showEditModal" title="Edit Project" (confirm)="onEditSave()">
+    <form [formGroup]="editProjectForm" class="project-form">
+      <label>
+        Name
+        <input formControlName="name" />
+      </label>
+
+      <label>
+        Description
+        <textarea formControlName="description"></textarea>
+      </label>
+    </form>
+  </ta-modal>
+</section>

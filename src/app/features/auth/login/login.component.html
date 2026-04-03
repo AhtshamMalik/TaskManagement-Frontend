@@ -1,0 +1,132 @@
+<div class="login-wrapper">
+  <div class="login-container">
+    <div class="login-panel">
+      <div class="login-branding">
+        <h1>Task Assignment System</h1>
+        <p>Professional Project Management Solution</p>
+      </div>
+
+      <div class="login-header">
+        <h2>Welcome Back</h2>
+        <p>Please sign in to your account</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="fade-in">
+        <div class="form-field">
+          <label for="username" class="field-label">Username</label>
+          <div class="login-input-group">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input 
+              id="username"
+              type="text" 
+              formControlName="username" 
+              class="form-control"
+              placeholder="Enter your username"
+              [class.is-invalid]="username?.touched && username?.invalid">
+          </div>
+          <div class="field-error" *ngIf="username?.touched && username?.invalid">
+            <span *ngIf="username?.hasError('required')">Username is required.</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="password" class="field-label">Password</label>
+          <div class="login-input-group">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input 
+              id="password"
+              type="password" 
+              formControlName="password" 
+              class="form-control"
+              placeholder="Enter your password"
+              [class.is-invalid]="password?.touched && password?.invalid">
+          </div>
+          <div class="field-error" *ngIf="password?.touched && password?.invalid">
+            <span *ngIf="password?.hasError('required')">Password is required.</span>
+            <span *ngIf="password?.hasError('minlength')">Password must be at least 6 characters.</span>
+          </div>
+        </div>
+
+        <div class="remember-row">
+          <label>
+            <input type="checkbox" formControlName="rememberMe">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+
+        <div class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <button 
+          type="submit" 
+          class="btn btn-primary login-button"
+          [disabled]="isSubmitting || loginForm.invalid">
+          <span *ngIf="isSubmitting" class="loading-spinner loading-spinner-sm"></span>
+          <span>{{ isSubmitting ? 'Signing in...' : 'Sign In' }}</span>
+        </button>
+      </form>
+
+      <p class="hint">
+        Demo: <strong>admin / 123456</strong>
+      </p>
+    </div>
+
+    <div class="login-visuals">
+      <div class="visual-content">
+        <div class="visual-element">
+          <div class="task-icon animated-bounce">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 13h2l.4-2M18 9h2l-2 8"></path>
+              <path d="M2 3h20"></path>
+              <path d="M12 3v4"></path>
+              <path d="M6 3v4"></path>
+              <path d="M18 3v4"></path>
+              <path d="M2 21h20"></path>
+              <path d="M7 7h10"></path>
+              <path d="M12 7v4"></path>
+              <path d="M17 7v4"></path>
+            </svg>
+          </div>
+          <h3>Manage Tasks</h3>
+          <p>Efficiently organize and track your tasks</p>
+        </div>
+
+        <div class="visual-element">
+          <div class="project-icon animated-pulse">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3h18v8H3z"></path>
+              <path d="M3 13h18v8H3z"></path>
+            </svg>
+          </div>
+          <h3>Project Planning</h3>
+          <p>Plan and structure your projects effectively</p>
+        </div>
+
+        <div class="visual-element">
+          <div class="collab-icon animated-float">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3>Team Collaboration</h3>
+          <p>Work together with your team seamlessly</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

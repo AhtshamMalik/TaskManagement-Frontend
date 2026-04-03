@@ -1,0 +1,14 @@
+{
+  "production": false,
+  "apiBaseUrl": "https://localhost:44387/api",
+  "logging": true,
+  "debug": true,
+  "mockData": false,
+  "appVersion": "1.0.0-dev",
+  "appName": "Task Management System - Development",
+  "features": {
+    "enableDebugPanel": true,
+    "enableMockServices": false,
+    "enableDetailedLogging": true
+  }
+}

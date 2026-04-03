@@ -1,0 +1,29 @@
+<div class="field">
+  <label *ngIf="label">{{ label }}</label>
+  
+  <ng-container *ngIf="!multiline">
+    <input
+      [attr.type]="type"
+      [attr.name]="name"
+      [placeholder]="placeholder"
+      [value]="value"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      (input)="handleInput($event.target.value)"
+      (blur)="handleBlur()"
+    />
+  </ng-container>
+
+  <ng-container *ngIf="multiline">
+    <textarea
+      [attr.name]="name"
+      [placeholder]="placeholder"
+      [value]="value"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      [rows]="rows"
+      (input)="handleInput($any($event.target).value)"
+      (blur)="handleBlur()"
+    ></textarea>
+  </ng-container>
+</div>

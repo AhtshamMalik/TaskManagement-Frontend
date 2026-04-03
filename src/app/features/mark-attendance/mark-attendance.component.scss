@@ -1,0 +1,210 @@
+
+//  .card2{
+//           background-color: var(--primary-700) 100% !important;
+//         }
+
+// .mark-attendance-container {
+//   padding: var(--spacing-lg);
+//   background-color: var(--background-light);
+//   min-height: 100vh;
+
+//   .header {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     margin-bottom: var(--spacing-lg);
+
+//     h2 {
+//       margin: 0;
+//       color: var(--text-primary);
+//       font-size: var(--font-size-xl);
+//       font-weight: var(--font-weight-bold);
+//     }
+//   }
+
+//   .content {
+//     background: var(--surface-white);
+//     border-radius: var(--border-radius-lg);
+//     padding: var(--spacing-md);
+//     box-shadow: var(--shadow-sm);
+
+//     .attendance-form-row {
+//       display: flex;
+//       align-items: flex-end;
+//       gap: var(--spacing-md);
+//       margin-bottom: var(--spacing-lg);
+//       flex-wrap: wrap;
+
+//       .form-field {
+//         display: flex;
+//         flex-direction: column;
+//         gap: var(--spacing-xs);
+//         min-width: 160px;
+
+//         .field-label {
+//           font-size: var(--font-size-xs);
+//           color: var(--text-secondary);
+//           font-weight: var(--font-weight-medium);
+//           margin-top: 4px;
+//         }
+       
+//         .time-input {
+//           padding: 0.5rem 0.75rem;
+//           border: 1px solid var(--border-color);
+//           border-radius: var(--border-radius-sm);
+//           font-size: var(--font-size-sm);
+//           font-family: var(--font-family-primary);
+//           background-color: var(--primary-600);
+//           color: white;
+//           min-width: 150px;
+//           height: 38px;
+
+//           &:focus {
+//             outline: none;
+//             border-color: var(--primary-500);
+//             box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+//           }
+
+//           &[disabled] {
+//             background-color: var(--neutral-200);
+//             color: var(--text-disabled);
+//             cursor: not-allowed;
+//             opacity: 0.6;
+//           }
+//         }
+
+//         .card1{
+//           display: flex !important;
+//         }
+
+//         ta-date {
+//           ::ng-deep .date-readonly {
+//             background-color: var(--neutral-200);
+//             color: var(--text-primary);
+//             padding: 0.5rem 0.75rem;
+//             border: 1px solid var(--border-color);
+//             border-radius: var(--border-radius-sm);
+//             font-size: var(--font-size-sm);
+//             display: inline-block;
+//             min-width: 140px;
+//             height: 38px;
+//             line-height: 1.5;
+//           }
+//         }
+//       }
+
+//       .form-action {
+//         display: flex;
+//         gap: var(--spacing-sm);
+//         margin-left: auto;
+//       }
+//     }
+
+//     .attendance-grid {
+//       margin-top: var(--spacing-md);
+//     }
+//   }
+//   .card2{
+//         background-color: var(--primary-600);
+//     color: white;
+// }
+  
+// }
+.mark-attendance-container {
+  padding: var(--spacing-lg);
+  background-color: var(--background-light);
+  min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+.mark-attendance-container .header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.mark-attendance-container .header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ================= FORM CARD ================= */
+.mark-attendance-container .content {
+  background: var(--surface-white);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+}
+
+/* ===== INPUT ROW (NO FLEX, USE GRID) ===== */
+.mark-attendance-container .attendance-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal inputs */
+  gap: 16px;
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .mark-attendance-container .attendance-form-row {
+    grid-template-columns: 1fr; /* stack inputs */
+  }
+}
+
+/* ================= FORM FIELD ================= */
+.mark-attendance-container .form-field {
+  width: 100%;
+}
+
+/* ================= INPUT ================= */
+.mark-attendance-container .time-input {
+  width: 100%;
+  height: 38px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--primary-600);
+  color: white;
+}
+
+.mark-attendance-container .time-input:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.mark-attendance-container .time-input[disabled] {
+  background-color: var(--neutral-200);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+/* ================= DATE ================= */
+.mark-attendance-container ta-date ::ng-deep .date-readonly {
+  width: 100%;
+  height: 38px;
+  display: block;
+  background-color: var(--primary-600);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius-sm);
+}
+
+/* ================= BUTTON ================= */
+.mark-attendance-container .form-action {
+  margin-top: 10px;
+}
+
+/* ================= TABLE ================= */
+.mark-attendance-container .attendance-grid {
+  margin-top: 50px;
+  width: 100%;
+}
+
+/* make sure table full width */
+.mark-attendance-container .attendance-grid ta-grid {
+  width: 100%;
+  display: block;
+}

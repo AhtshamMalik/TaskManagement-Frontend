@@ -1,0 +1,17 @@
+.stories {
+  padding: 1.5rem;
+
+  .stories-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      margin: 0;
+      color: #1f2937;
+      font-size: 1.875rem;
+      font-weight: 700;
+    }
+  }
+}

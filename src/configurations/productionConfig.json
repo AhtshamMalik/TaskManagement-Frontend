@@ -1,0 +1,14 @@
+{
+  "production": true,
+  "apiBaseUrl": "http://157.90.211.79:8005/api",
+  "logging": false,
+  "debug": false,
+  "mockData": false,
+  "appVersion": "1.0.0",
+  "appName": "Task Management System",
+  "features": {
+    "enableDebugPanel": false,
+    "enableMockServices": false,
+    "enableDetailedLogging": false
+  }
+}

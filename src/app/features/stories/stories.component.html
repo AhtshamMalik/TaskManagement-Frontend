@@ -1,0 +1,77 @@
+<section class="stories">
+  <div class="stories-header">
+    <h2>Stories</h2>
+    <ta-button label="Add New Story" (click)="openCreateModal()" [disabled]="(loading$ | async) ?? false"></ta-button>
+  </div>
+
+  <div *ngIf="error$ | async as error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading$ | async" class="loading">
+    Loading stories...
+  </div>
+
+  <div class="stories-content" *ngIf="!(loading$ | async)">
+    <ta-grid
+      [columns]="columns"
+      [items]="stories$ | async"
+      (pageChange)="onPageChange($event)"
+      (delete)="onDelete($event)">
+    </ta-grid>
+  </div>
+
+  <!-- Create Story Modal -->
+  <ta-modal
+    [open]="showCreateModal"
+    (openChange)="showCreateModal = $event"
+    title="Create New Story"
+    (confirm)="onSubmit()"
+    [closeOnConfirm]="false">
+    <form [formGroup]="storyForm" (ngSubmit)="onSubmit()" class="story-form">
+      <!-- Project Selection -->
+      <div class="form-group">
+        <ta-dropdown
+          label="Project"
+          [items]="(projectItems$ | async) || []"
+          [selectedValue]="storyForm.get('projectId')?.value"
+          (select)="onProjectSelect($event)"
+          placeholder="Select a project">
+        </ta-dropdown>
+      </div>
+
+      <!-- Phase Selection -->
+      <div class="form-group">
+        <ta-dropdown
+          label="Phase"
+          [items]="(phaseItems$ | async) || []"
+          [selectedValue]="storyForm.get('phaseId')?.value"
+          (select)="onPhaseSelect($event)"
+          placeholder="Select a phase">
+        </ta-dropdown>
+      </div>
+
+      <!-- Title -->
+      <div class="form-group">
+        <ta-input
+          label="Title"
+          formControlName="title"
+          placeholder="Enter story title"
+          name="title">
+        </ta-input>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <ta-input
+          label="Description"
+          formControlName="description"
+          placeholder="Enter description"
+          name="description">
+        </ta-input>
+      </div>
+
+      <!-- Form Actions handled by modal footer -->
+    </form>
+  </ta-modal>
+</section>

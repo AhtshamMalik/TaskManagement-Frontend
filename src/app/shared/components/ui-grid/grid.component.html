@@ -1,0 +1,79 @@
+<div class="ta-grid">
+  <table>
+    <thead>
+      <tr>
+        <th *ngFor="let col of effectiveColumns" [style.width]="col.width" (click)="toggleSort(col)" [class.sortable]="col.sortable">
+          <span class="header-text">{{ col.header }}</span>
+          <span class="sort-indicator" *ngIf="col.sortable">
+            <span *ngIf="sortField === col.field && sortDir === 1">▲</span>
+            <span *ngIf="sortField === col.field && sortDir === -1">▼</span>
+          </span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of displayedItems" (click)="onRowClick(item)">
+        <td *ngFor="let col of effectiveColumns">
+          <ng-container *ngIf="col.type !== 'action'; else actionTemplate">
+            {{ getCellValue(item, col.field) }}
+          </ng-container>
+          <ng-template #actionTemplate>
+            <div class="action-buttons">
+              <button *ngIf="hasAction(col, 'detail')" class="action-btn detail-btn" (click)="onDetail(item, $event)" title="Details">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Details</span>
+              </button>
+              <button *ngIf="hasAction(col, 'edit')" class="action-btn edit-btn" (click)="onEdit(item, $event)" title="Edit">
+                ✏️
+              </button>
+              <button *ngIf="hasAction(col, 'delete')" class="action-btn delete-btn" (click)="onDelete(item, $event)" title="Delete">
+                🗑️
+              </button>
+            </div>
+          </ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <!-- Pagination Controls -->
+  <div class="pagination-container" *ngIf="items && items.length > 0">
+    <div class="pagination-info">
+      Showing {{ displayedItems.length }} of {{ items ? items.length : 0 }} entries
+    </div>
+    
+    <div class="pagination-controls">
+      <select class="page-size-selector" [value]="pageSize" (change)="onPageSizeChange(getSelectedValue($event))">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+        <option [value]="50">50</option>
+      </select>
+      
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === 0" 
+        (click)="prevPage()">
+        &laquo; Previous
+      </button>
+      
+      <button 
+        *ngFor="let page of pageNumbers" 
+        class="pagination-btn" 
+        [class.active]="page === currentPage"
+        (click)="goToPage(page)">
+        {{ page + 1 }}
+      </button>
+      
+      <button 
+        class="pagination-btn" 
+        [disabled]="currentPage === totalPages - 1" 
+        (click)="nextPage()">
+        Next &raquo;
+      </button>
+    </div>
+  </div>
+</div>

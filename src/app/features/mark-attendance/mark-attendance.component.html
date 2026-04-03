@@ -1,0 +1,69 @@
+<div class="mark-attendance-container">
+  <div class="header">
+    <h2>Mark Attendance</h2>
+  </div>
+<div>
+  <div class="card1">
+  <div class="content ">
+    
+    <!-- Attendance Form Row -->
+    <div class="attendance-form-row">
+      <div class="form-field card2">
+        <ta-date
+          [(ngModel)]="selectedDate"
+          [disabled]="true">
+        </ta-date>
+      </div>
+     
+
+      <div class="form-field">
+        <input
+          type="time"
+          [(ngModel)]="checkInTime"
+          class="time-input"
+          placeholder="Check In Time"
+          [disabled]="isEditing ? false : isCheckInDisabled"
+        />
+        <!-- <label class="field-label">Check In Time</label> -->
+      </div>
+
+      <div class="form-field">
+        <input
+          type="time"
+          [(ngModel)]="checkOutTime"
+          class="time-input"
+          placeholder="Check Out Time"
+        />
+        <!-- <label class="field-label">Check Out Time</label> -->
+      </div>
+
+</div>
+
+
+      <div class="form-action">
+        <ta-button
+          variant="primary"
+          [label]="isEditing ? 'Update' : 'Save'"
+          (onClick)="saveAttendance()">
+        </ta-button>
+        <ta-button
+          *ngIf="isEditing"
+          variant="secondary"
+          label="Cancel"
+          (onClick)="cancelEdit()">
+        </ta-button>
+      </div>
+    </div>
+
+    <!-- Attendance Records Grid -->
+    <div class="attendance-grid">
+      <ta-grid
+        [items]="attendanceRecords"
+        [columns]="gridColumns"
+        [pageSize]="10"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)">
+      </ta-grid>
+    </div>
+  </div>
+</div>

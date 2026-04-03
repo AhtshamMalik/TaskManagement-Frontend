@@ -1,0 +1,165 @@
+/* Modern Productivity Theme Variables */
+
+// Color Palette
+:root {
+  // Primary Colors - Deep Blue (#2C3E50)
+  --primary-50: #e8ecf0;
+  --primary-100: #c5ced6;
+  --primary-200: #a1b0bc;
+  --primary-300: #7d92a2;
+  --primary-400: #5a7488;
+  --primary-500: #37566e; /* Main primary color */
+  --primary-600: #2c4558;
+  --primary-700: #213442;
+  --primary-800: #16232c;
+  --primary-900: #0b1216;
+
+  // Secondary Colors - Calming Teal (#1ABC9C)
+  --secondary-50: #e8f8f5;
+  --secondary-100: #cff4ef;
+  --secondary-200: #b5efe8;
+  --secondary-300: #9ceae2;
+  --secondary-400: #82e5db;
+  --secondary-500: #69e1d5; /* Main secondary color */
+  --secondary-600: #54b4aa;
+  --secondary-700: #3f8780;
+  --secondary-800: #2a5a55;
+  --secondary-900: #152d2a;
+
+  // Accent Colors - Soft Orange (#E67E22)
+  --accent-50: #fdf2e9;
+  --accent-100: #fbe5d3;
+  --accent-200: #f8d8bd;
+  --accent-300: #f5cba7;
+  --accent-400: #f2be91;
+  --accent-500: #efa96e; /* Main accent color */
+  --accent-600: #e67e22; /* Original soft orange */
+  --accent-700: #bf681c;
+  --accent-800: #995216;
+  --accent-900: #733d11;
+
+  // Background Colors - Light Gray (#F8F9FA)
+  --background-light: #f8f9fa;
+  --background-default: #ffffff;
+  --surface-paper: #ffffff;
+  --surface-card: #ffffff;
+
+  // Text Colors - Dark Gray (#2C3E50) and Medium Gray (#7F8C8D)
+  --text-primary: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --text-disabled: #95a5a6;
+  --text-hint: #bdc3c7;
+
+  // Status Colors
+  --status-success: #27ae60;
+  --status-warning: #f39c12;
+  --status-error: #e74c3c;
+  --status-info: #3498db;
+
+  // Neutral Colors Scale
+  --neutral-50: #f8f9fa;
+  --neutral-100: #f1f3f4;
+  --neutral-200: #e9ecef;
+  --neutral-300: #dee2e6;
+  --neutral-400: #ced4da;
+  --neutral-500: #adb5bd;
+  --neutral-600: #6c757d;
+  --neutral-700: #495057;
+  --neutral-800: #343a40;
+  --neutral-900: #212529;
+
+  // Typography
+  --font-family-primary: 'Inter', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+
+  // Font Weights
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  // Line Heights
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  // Spacing Scale
+  --spacing-xxs: 0.125rem;  /* 2px */
+  --spacing-xs: 0.25rem;    /* 4px */
+  --spacing-sm: 0.5rem;     /* 8px */
+  --spacing-md: 1rem;       /* 16px */
+  --spacing-lg: 1.5rem;     /* 24px */
+  --spacing-xl: 2rem;       /* 32px */
+  --spacing-2xl: 2.5rem;    /* 40px */
+  --spacing-3xl: 3rem;      /* 48px */
+
+  // Border Radius
+  --border-radius-xs: 2px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 12px;
+  --border-radius-2xl: 16px;
+  --border-radius-full: 9999px;
+
+  // Shadows
+  --shadow-xs: 0 1px 2px 0 rgba(44, 62, 80, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(44, 62, 80, 0.1), 0 1px 2px 0 rgba(44, 62, 80, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(44, 62, 80, 0.1), 0 2px 4px -1px rgba(44, 62, 80, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(44, 62, 80, 0.1), 0 4px 6px -2px rgba(44, 62, 80, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(44, 62, 80, 0.1), 0 10px 10px -5px rgba(44, 62, 80, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(44, 62, 80, 0.25);
+
+  // Transitions
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  // Z-index Scale
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+// Dark Mode Variables
+[data-theme="dark"] {
+  --background-light: #1a1d21;
+  --background-default: #121518;
+  --surface-paper: #1e2125;
+  --surface-card: #25282c;
+  
+  --text-primary: #f8f9fa;
+  --text-secondary: #bdc3c7;
+  --text-disabled: #95a5a6;
+  --text-hint: #7f8c8d;
+  
+  --neutral-50: #25282c;
+  --neutral-100: #2c2f33;
+  --neutral-200: #34373c;
+  --neutral-300: #4a4d52;
+  --neutral-400: #616469;
+  --neutral-500: #787b80;
+  --neutral-600: #8f9297;
+  --neutral-700: #a6a9ae;
+  --neutral-800: #bdbfc4;
+  --neutral-900: #d4d7dc;
+  
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
